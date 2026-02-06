@@ -1,0 +1,5 @@
+numpy>=2.0
+astropy>=7.0
+scikit-image>=0.25
+imageio>=2.34
+pillow>=10.0

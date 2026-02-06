@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RGB Galaxy Gallery</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-main">
+        <div class="brand">
+          <div class="title">RGB Galaxy Gallery</div>
+          <div class="sub">Precomputed images only (no on-the-fly rendering)</div>
+        </div>
+        <div class="stats">
+          <span>Total: <strong id="totalCount">0</strong></span>
+        </div>
+      </div>
+      <form id="queryForm" class="querybar" autocomplete="off">
+        <input
+          id="queryInput"
+          type="text"
+          spellcheck="false"
+          placeholder="mfmtk_phot_ok >= 1, sort:order_key:ASC"
+        />
+        <button type="submit" id="queryApply">Apply</button>
+        <div class="hint">Use commas: <code>mfmtk_phot_ok >= 1, sort:order_key:ASC</code></div>
+      </form>
+      <div id="queryError" class="query-error" hidden></div>
+      <div class="query-active">
+        Active query: <code id="activeQuery">(none)</code>
+      </div>
+    </header>
+
+    <main id="scroller" class="scroller">
+      <div id="canvas" class="canvas">
+        <div id="cards" class="cards"></div>
+      </div>
+    </main>
+
+    <div id="detailBackdrop" class="detail-backdrop" hidden></div>
+    <aside id="detailPanel" class="detail-panel" aria-hidden="true">
+      <div class="detail-head">
+        <div class="detail-title" id="detailTitle">Source Detail</div>
+        <button id="detailClose" type="button" class="detail-close">Close</button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-image-wrap">
+          <img id="detailImage" alt="Selected source" />
+        </div>
+        <div class="detail-meta-wrap">
+          <div id="detailMeta" class="detail-meta"></div>
+        </div>
+      </div>
+    </aside>
+
+    <script src="/viewer.js"></script>
+  </body>
+  </html>
