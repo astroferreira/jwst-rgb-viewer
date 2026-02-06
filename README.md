@@ -4,14 +4,27 @@ This project pre-renders all RGB tiles to disk, builds a SQLite index, and serve
 
 No on-the-fly RGB generation is used by the viewer.
 
-## 1) Install dependencies
+## 1) Download data folder (required)
+
+The `data/` folder is not included in this repo. Download it from the external file provided for this project, then extract it here so `rgb_gallery/data/` exists.
+
+Example (if the external file is `data.tar.gz`):
 
 ```bash
+tar -xzf data.tar.gz
+```
 
+After extraction, you should have:
+- `data/dataset.db`
+- `data/images/<mosaic>/<id>.jpg`
+
+## 2) Install dependencies
+
+```bash
 uv pip install -r requirements.txt
 ```
 
-## 2) serve viewer
+## 3) Serve viewer
 
 ```bash
 python server.py --data-dir data --port 8020
